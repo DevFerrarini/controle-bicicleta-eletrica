@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9f6">
-  <title>Parcelas da bicicleta el�trica</title>
+  <title>Parcelas da bicicleta el&eacute;trica</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="page">
-    <header class="top"><div class="brand"><span class="brand-icon">?</span><span>CONTROLE COMPARTILHADO</span></div><span class="live"><i></i><span id="sync-status">conectando</span></span></header>
-    <section class="intro"><p class="eyebrow">BICICLETA EL�TRICA</p><h1>Parcelas em dia,<br><em>tudo �s claras.</em></h1><p class="lede">Marquem aqui cada pagamento. As altera��es ficam salvas para os dois.</p></section>
+    <header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">&#8599;</span><span>CONTROLE COMPARTILHADO</span></div><span class="live"><i></i><span id="sync-status">conectando</span></span></header>
+    <section class="intro"><p class="eyebrow">BICICLETA EL&Eacute;TRICA</p><h1>Parcelas em dia,<br><em>tudo &agrave;s claras.</em></h1><p class="lede">Marquem aqui cada pagamento. As altera&ccedil;&otilde;es ficam salvas para os dois.</p></section>
     <section class="summary" aria-label="Resumo do pagamento"><div><span class="label">VALOR POR PARCELA</span><strong>R$ 185,19</strong></div><div><span class="label">PAGAS</span><strong><span id="paid-count">0</span><small> / 27</small></strong></div><div><span class="label">VALOR TOTAL</span><strong>R$ 5.000,13</strong></div></section>
     <section class="progress"><div class="progress-head"><span>Progresso</span><b id="progress-percent">0%</b></div><div class="track"><span id="progress-bar"></span></div></section>
+    <section class="receipt-lock" aria-labelledby="receipt-lock-title"><div><p class="eyebrow" id="receipt-lock-title">COMPROVANTES PIX CIFRADOS</p><p>Digite um c&oacute;digo privado compartilhado entre voc&ecirc;s. Ele fica somente neste aparelho e protege os comprovantes.</p></div><label for="receipt-passphrase">C&oacute;digo privado</label><input id="receipt-passphrase" type="password" autocomplete="off" minlength="12" placeholder="Use 12 ou mais caracteres" aria-describedby="passphrase-help"><small id="passphrase-help">Use o mesmo c&oacute;digo nos dois aparelhos. N&atilde;o o envie neste chat.</small></section>
     <section class="list-section"><div class="list-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>As 27 parcelas</h2></div><span class="hint">Vencimento todo dia 30</span></div><p id="message" class="message" role="status"></p><div id="installments" class="installments" aria-live="polite"></div></section>
-    <footer><span>Primeiro vencimento: 30 de novembro de 2026</span><span>Uma marca��o pode ser desfeita a qualquer momento.</span></footer>
+    <footer><span>Primeiro vencimento: 30 de novembro de 2026</span><span>Uma marca&ccedil;&atilde;o pode ser desfeita a qualquer momento.</span></footer>
   </main>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
 
