@@ -2,9 +2,15 @@ create table if not exists public.bike_installments (
   id integer primary key check (id between 1 and 27),
   due_date date not null,
   paid boolean not null default false,
-  paid_at timestamptz
+  paid_at timestamptz,
+  receipt_path text,
+  receipt_type text,
+  receipt_name text
 );
 
+alter table public.bike_installments add column if not exists receipt_path text;
+alter table public.bike_installments add column if not exists receipt_type text;
+alter table public.bike_installments add column if not exists receipt_name text;
 alter table public.bike_installments enable row level security;
 
 drop policy if exists "Public can read bike installments" on public.bike_installments;
@@ -24,5 +30,15 @@ on conflict (id) do nothing;
 
 grant select on public.bike_installments to anon;
 revoke update on public.bike_installments from anon;
-grant update (paid, paid_at) on public.bike_installments to anon;
+grant update (paid, paid_at, receipt_path, receipt_type, receipt_name) on public.bike_installments to anon;
+grant select, insert on storage.objects to anon;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('pix-receipts', 'pix-receipts', false, 5242880, array['application/octet-stream'])
+on conflict (id) do update set public = false, file_size_limit = 5242880, allowed_mime_types = array['application/octet-stream'];
+
+drop policy if exists "Public can upload encrypted Pix receipts" on storage.objects;
+drop policy if exists "Public can read encrypted Pix receipts" on storage.objects;
+create policy "Public can upload encrypted Pix receipts" on storage.objects for insert to anon with check (bucket_id = 'pix-receipts');
+create policy "Public can read encrypted Pix receipts" on storage.objects for select to anon using (bucket_id = 'pix-receipts');
 
