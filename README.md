@@ -1,24 +1,14 @@
-# Controle das parcelas da bicicleta
+# Controle das parcelas da bicicleta eletrica
 
-Site est�tico para GitHub Pages, com marca��es compartilhadas por meio do Supabase.
+Site estatico para GitHub Pages, com 27 parcelas de R$ 185,19 e sincronizacao pelo Supabase.
 
-## 1. Criar o banco
+## Comprovantes Pix
 
-1. Crie um projeto Supabase gratuito.
-2. Abra o **SQL Editor**, crie uma consulta e execute todo o conte�do de `supabase-schema.sql`.
-3. O site j� est� conectado � **Project URL** e � **Publishable key** (`sb_publishable_...`) deste projeto.
+Depois de marcar uma parcela como paga, use **Anexar comprovante Pix** para enviar um PDF, PNG ou JPG de ate 5 MB. O arquivo e cifrado no navegador com AES-GCM antes do envio. A chave e derivada de um codigo privado digitado localmente com PBKDF2; o Supabase recebe somente o arquivo cifrado. Para abrir o comprovante em outro aparelho, digite o mesmo codigo privado. Compartilhem esse codigo por um canal privado e escolham uma frase longa e exclusiva.
 
-O site � p�blico e as pol�ticas deste SQL permitem que qualquer pessoa com o endere�o veja e altere as marca��es. N�o inclua nomes, dados banc�rios ou informa��es pessoais na tabela.
+## Configuracao
 
-## 2. O site no GitHub Pages
+1. No Supabase SQL Editor, execute `supabase-schema.sql`.
+2. Publique a pasta no GitHub Pages.
 
-O reposit�rio p�blico j� foi criado e o GitHub Pages est� configurado na branch `main`, pasta `/ (root)`. O endere�o do site �:
-
-`https://devferrarini.github.io/controle-bicicleta-eletrica/`
-
-O site j� est� publicado. As marca��es compartilhadas ser�o ativadas assim que as etapas do Supabase acima forem conclu�das.
-
-## Observa��o
-
-O primeiro vencimento foi considerado como 30/11/2026. O banco guarda somente n�mero da parcela, vencimento, status pago e hor�rio da �ltima marca��o. A chave `anon/public` aparece no c�digo do navegador; por isso, a seguran�a depende das pol�ticas RLS instaladas pelo SQL.
-
+O site permite leitura e alteracao publica das marcacoes para quem tiver o link. Os comprovantes enviados ficam cifrados no armazenamento.
