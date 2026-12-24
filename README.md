@@ -6,7 +6,7 @@ Site est�tico para GitHub Pages, com marca��es compartilhadas por meio do 
 
 1. Crie um projeto Supabase gratuito.
 2. Abra o **SQL Editor**, crie uma consulta e execute todo o conte�do de `supabase-schema.sql`.
-3. Em **Project Settings  API**, copie a **Project URL** e a **anon/public key**.
+3. Em **Project Settings  API Keys**, copie a **Project URL** e a **Publishable key** (`sb_publishable_...`).
 4. Abra `config.js` e substitua os dois textos `COLE_AQUI_...` pelos valores do seu projeto.
 
 O site � p�blico e as pol�ticas deste SQL permitem que qualquer pessoa com o endere�o veja e altere as marca��es. N�o inclua nomes, dados banc�rios ou informa��es pessoais na tabela.
