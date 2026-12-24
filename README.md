@@ -11,12 +11,13 @@ Site est�tico para GitHub Pages, com marca��es compartilhadas por meio do 
 
 O site � p�blico e as pol�ticas deste SQL permitem que qualquer pessoa com o endere�o veja e altere as marca��es. N�o inclua nomes, dados banc�rios ou informa��es pessoais na tabela.
 
-## 2. Publicar pelo GitHub
+## 2. O site no GitHub Pages
 
-1. Crie um reposit�rio p�blico chamado `controle-bicicleta-eletrica` e envie os arquivos desta pasta para a raiz da branch `main`.
-2. No reposit�rio, abra **Settings  Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`, depois salve.
-4. Aguarde o GitHub Pages publicar. O endere�o ser� `https://SEU-USUARIO.github.io/controle-bicicleta-eletrica/`.
+O reposit�rio p�blico j� foi criado e o GitHub Pages est� configurado na branch `main`, pasta `/ (root)`. O endere�o do site �:
+
+`https://devferrarini.github.io/controle-bicicleta-eletrica/`
+
+O site j� est� publicado. As marca��es compartilhadas ser�o ativadas assim que as etapas do Supabase acima forem conclu�das.
 
 ## Observa��o
 
