@@ -1,12 +1,14 @@
 (() => {
-  const cfg = window.APP_CONFIG || {};
+  const cfg = {
+    supabaseUrl: "https://ishvcrpfjaytbnhrosct.supabase.co",
+    supabaseAnonKey: "sb_publishable_DhyFu8nlHCi5YdmNz3eFCw_bs7nmBB9"
+  };
   const list = document.querySelector("#installments");
   const message = document.querySelector("#message");
   const status = document.querySelector("#sync-status");
   const count = document.querySelector("#paid-count");
   const percent = document.querySelector("#progress-percent");
   const bar = document.querySelector("#progress-bar");
-  const validConfig = cfg.supabaseUrl?.startsWith("https://") && cfg.supabaseAnonKey && !cfg.supabaseAnonKey.startsWith("COLE_");
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const fmtDate = (iso) => new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
@@ -62,12 +64,6 @@
     } finally { checkbox.disabled = false; }
   }
 
-  if (!validConfig) {
-    status.textContent = "configura��o pendente";
-    message.textContent = "Conecte este site ao Supabase seguindo o README para ativar a sincroniza��o.";
-    list.innerHTML = '<div class="empty">As parcelas aparecer�o aqui depois da configura��o do banco.</div>';
-    return;
-  }
   refresh().catch((error) => { status.textContent = "sem conex�o"; message.textContent = error.message || "Confira a conex�o com o Supabase."; });
   window.setInterval(() => refresh().catch(() => { status.textContent = "tentando reconectar"; }), 15000);
 })();
