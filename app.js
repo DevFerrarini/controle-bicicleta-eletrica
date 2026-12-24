@@ -15,7 +15,6 @@
       ...options,
       headers: {
         apikey: cfg.supabaseAnonKey,
-        Authorization: `Bearer ${cfg.supabaseAnonKey}`,
         "Content-Type": "application/json",
         ...(options.headers || {})
       }
