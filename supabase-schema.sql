@@ -22,5 +22,7 @@ insert into public.bike_installments (id, due_date) values
   (25, '2028-11-30'), (26, '2028-12-30'), (27, '2029-01-30')
 on conflict (id) do nothing;
 
-grant select, update on public.bike_installments to anon;
+grant select on public.bike_installments to anon;
+revoke update on public.bike_installments from anon;
+grant update (paid, paid_at) on public.bike_installments to anon;
 
